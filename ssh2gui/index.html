@@ -347,7 +347,7 @@
           <a class="badge" href="https://github.com/rezakj/ssh2gui"><img alt="Source on GitHub" src="https://img.shields.io/badge/GitHub-source-0f172a?logo=github&amp;logoColor=white"></a>
         </p>
         <h1>Browse an SSH server like a folder.</h1>
-        <p class="lede">SSH Folder Browser is a desktop SFTP client. The package and command are <code>ssh2gui</code>. Connect with the same command you use in Terminal, then upload, download, rename, preview, and edit remote files.</p>
+        <p class="lede">SSH Folder Browser is a free, open-source desktop SFTP client. The package and command are <code>ssh2gui</code>. There is no account, no payment, and no advertising. Connect with the same command you use in Terminal, then upload, download, rename, preview, and edit remote files.</p>
         <div class="hero-row">
           <a class="btn" href="#install">Install ssh2gui</a>
           <a class="btn ghost" href="https://pypi.org/project/ssh2gui/">View on PyPI</a>
@@ -368,7 +368,7 @@
       <div class="fact"><b>SSH / SFTP</b><span>One server, the files on it</span></div>
       <div class="fact"><b>Python 3.9+</b><span>PySide6 and Paramiko</span></div>
       <div class="fact"><b>Light theme</b><span>Dark, Ocean, and custom colors</span></div>
-      <div class="fact"><b>MIT</b><span>Passwords stay in memory</span></div>
+      <div class="fact"><b>Free</b><span>MIT license, no payment, no ads</span></div>
     </div>
 
     <section id="tutorial">
@@ -492,15 +492,23 @@ ssh2gui</code><button type="button" onclick="copyCommand(this)">Copy</button></p
 
     <section id="security">
       <h2>Security and settings</h2>
-      <p class="section-note">Nothing about your server is shipped inside the package. Another person’s install starts with an empty settings file in their own home folder.</p>
+      <p class="section-note">The app is free to use and the source is public. It speaks SSH the same way Terminal does. That does not make a connection impossible to misuse.</p>
       <div class="cards">
         <article class="card">
+          <h3>Free and open source</h3>
+          <p>The license is <a href="https://github.com/rezakj/ssh2gui/blob/main/LICENSE">MIT</a>. You can use, copy, and change it with no payment. The app has no ads, no account, and no phone-home. Someone else’s install does not receive your server, password, or settings.</p>
+        </article>
+        <article class="card">
           <h3>Host keys</h3>
-          <p>Unknown servers are refused until you accept the fingerprint. A server whose key changed since <code>known_hosts</code> was written is refused. If you trust that change, remove the old line yourself and connect again.</p>
+          <p>Connections use Paramiko and your <code>~/.ssh/known_hosts</code> file. An unknown server is refused until you accept its SHA256 fingerprint. A server whose key changed is refused. The app does not turn host-key checking off.</p>
         </article>
         <article class="card">
           <h3>What is stored</h3>
-          <p>The settings file can hold the last SSH command, saved commands, key paths, bookmarks, recent folders, theme, and window size. It does not hold passwords. Host keys live in <code>~/.ssh/known_hosts</code>, which Terminal uses too.</p>
+          <p>The settings file can hold the last SSH command, saved commands, key paths, bookmarks, recent folders, theme, and window size. Passwords and key passphrases stay in memory and are not written to disk.</p>
+        </article>
+        <article class="card">
+          <h3>What “safe” means</h3>
+          <p>Check the fingerprint with the server administrator before you accept it. A wrong fingerprint can connect you to a different machine. The code is public, so it can be read, and it has not had a paid security audit. Keep the app updated, and protect the computer it runs on.</p>
         </article>
       </div>
       <table class="paths" style="margin-top:0.85rem">
@@ -516,6 +524,14 @@ ssh2gui</code><button type="button" onclick="copyCommand(this)">Copy</button></p
     <section id="questions">
       <h2>Questions</h2>
       <div class="faq">
+        <details>
+          <summary>Is it free, and does it show ads?</summary>
+          <p>Yes, it is free. There is nothing to buy and no account to create. The window does not show ads. The MIT license also lets you read and change the source on GitHub.</p>
+        </details>
+        <details>
+          <summary>Can this app be used to hack me?</summary>
+          <p>It is an SSH client, not a backdoor. It connects only to the server you type, and only after the host key is known or you accept it. The risk is the same kind of risk as Terminal: accept a fingerprint you did not check, and you may be talking to the wrong server. A bug in any SSH program is also possible. Updating the app, checking the fingerprint, and keeping your own computer locked are the practical protections.</p>
+        </details>
         <details>
           <summary>Can I connect with a password instead of a key?</summary>
           <p>Yes. Type the SSH command and the account password. If you choose a private key, the password field is the key passphrase. Either way it stays in memory only while the app is running.</p>
