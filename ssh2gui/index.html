@@ -76,6 +76,13 @@
       color: var(--muted);
       margin-bottom: 0.75rem;
     }
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      align-items: center;
+      margin: 0 0 0.9rem;
+    }
     .badge { display: inline-flex; line-height: 0; }
     .badge img { height: 20px; }
     h1 {
@@ -332,7 +339,13 @@
   <div class="wrap" id="top">
     <header class="hero">
       <div>
-        <p class="kicker">Desktop SFTP · <a class="badge" href="https://pypi.org/project/ssh2gui/"><img alt="PyPI version" src="https://img.shields.io/pypi/v/ssh2gui?label=PyPI&amp;color=1d4ed8"></a></p>
+        <p class="kicker">Desktop SFTP</p>
+        <p class="badges">
+          <a class="badge" href="https://pypi.org/project/ssh2gui/"><img alt="PyPI version" src="https://img.shields.io/pypi/v/ssh2gui?label=PyPI&amp;color=1d4ed8"></a>
+          <a class="badge" href="https://pypi.org/project/ssh2gui/"><img alt="Supported Python versions" src="https://img.shields.io/pypi/pyversions/ssh2gui?label=Python&amp;color=1d4ed8"></a>
+          <a class="badge" href="https://github.com/rezakj/ssh2gui/blob/main/LICENSE"><img alt="MIT license" src="https://img.shields.io/pypi/l/ssh2gui?label=License&amp;color=1d4ed8"></a>
+          <a class="badge" href="https://github.com/rezakj/ssh2gui"><img alt="Source on GitHub" src="https://img.shields.io/badge/GitHub-source-0f172a?logo=github&amp;logoColor=white"></a>
+        </p>
         <h1>Browse an SSH server like a folder.</h1>
         <p class="lede">SSH Folder Browser is a desktop SFTP client. The package and command are <code>ssh2gui</code>. Connect with the same command you use in Terminal, then upload, download, rename, preview, and edit remote files.</p>
         <div class="hero-row">
