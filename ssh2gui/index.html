@@ -20,7 +20,7 @@
       --soft: #eff6ff;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
     body {
       font-family: "IBM Plex Sans", system-ui, sans-serif;
       color: var(--ink);
@@ -30,18 +30,33 @@
     a { color: var(--accent); }
     a:hover { color: var(--accent-hover); }
     .wrap { width: min(68rem, calc(100% - 2rem)); margin: 0 auto; }
-    .top {
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: #ffffff;
+      border-bottom: 1px solid var(--line);
+    }
+    .site-header .inner {
+      width: min(68rem, calc(100% - 2rem));
+      margin: 0 auto;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 1rem;
-      padding: 1.1rem 0;
-      font-size: 0.92rem;
+      padding: 0.85rem 0;
     }
-    .top nav { display: flex; gap: 1rem; flex-wrap: wrap; }
-    .top a { text-decoration: none; }
-    .top a:hover { text-decoration: underline; }
-    .brand { font-weight: 500; color: var(--ink); text-decoration: none; }
+    .site-header .name {
+      font-family: "Source Serif 4", Georgia, serif;
+      font-weight: 600;
+      font-size: 1.15rem;
+      color: var(--ink);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+    .site-header nav { display: flex; gap: 1rem; flex-wrap: wrap; font-size: 0.92rem; }
+    .site-header nav a { text-decoration: none; }
+    .site-header nav a:hover { text-decoration: underline; }
     header.hero { padding: 1.5rem 0 2rem; }
     .kicker {
       display: flex;
@@ -308,13 +323,14 @@
       .facts, .cards, .grid, .layout, .preview { grid-template-columns: 1fr; }
       th:nth-child(4), td:nth-child(4) { display: none; }
       .preview aside { border-left: 0; border-top: 1px solid var(--win-line); }
+      .site-header .inner { align-items: flex-start; flex-direction: column; }
     }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <div class="top">
-      <a class="brand" href="/">rezakj.github.io</a>
+  <header class="site-header">
+    <div class="inner">
+      <a class="name" href="#top">SSH Folder Browser</a>
       <nav>
         <a href="#tutorial">Tutorial</a>
         <a href="#install">Install</a>
@@ -323,7 +339,8 @@
         <a href="https://github.com/rezakj/ssh2gui">GitHub</a>
       </nav>
     </div>
-
+  </header>
+  <div class="wrap" id="top">
     <header class="hero">
       <p class="kicker">Desktop SFTP · <a class="badge" href="https://pypi.org/project/ssh2gui/"><img alt="PyPI version" src="https://img.shields.io/pypi/v/ssh2gui?label=PyPI&amp;color=1d4ed8"></a></p>
       <h1>SSH Folder Browser</h1>
