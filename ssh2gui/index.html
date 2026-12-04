@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SSH Folder Browser — ssh2gui</title>
+  <meta name="description" content="SSH Folder Browser is a desktop SFTP client. Install the ssh2gui package from PyPI.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #0f172a;
+      --muted: #475569;
+      --paper: #ffffff;
+      --card: #ffffff;
+      --line: #e2e8f0;
+      --accent: #1d4ed8;
+      --accent-hover: #1e40af;
+      --soft: #eff6ff;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "IBM Plex Sans", system-ui, sans-serif;
+      color: var(--ink);
+      background: #ffffff;
+      min-height: 100vh;
+    }
+    a { color: var(--accent); }
+    a:hover { color: var(--accent-hover); }
+    .wrap { width: min(68rem, calc(100% - 2rem)); margin: 0 auto; }
+    .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding: 1.1rem 0;
+      font-size: 0.92rem;
+    }
+    .top nav { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .top a { text-decoration: none; }
+    .top a:hover { text-decoration: underline; }
+    .brand { font-weight: 500; color: var(--ink); text-decoration: none; }
+    header.hero { padding: 1.5rem 0 2rem; }
+    .kicker {
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.7rem;
+    }
+    h1 {
+      font-family: "Source Serif 4", Georgia, serif;
+      font-weight: 600;
+      font-size: clamp(2.2rem, 5vw, 3.4rem);
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+    }
+    h1 em { font-style: normal; color: var(--accent); }
+    .lede {
+      margin-top: 0.9rem;
+      max-width: 38rem;
+      color: var(--muted);
+      font-size: 1.08rem;
+      line-height: 1.55;
+    }
+    .hero-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+      align-items: center;
+      margin-top: 1.3rem;
+    }
+    .btn, button.btn {
+      display: inline-flex;
+      align-items: center;
+      border: 0;
+      cursor: pointer;
+      font: inherit;
+      font-weight: 500;
+      text-decoration: none;
+      color: #fff;
+      background: var(--accent);
+      border-radius: 4px;
+      padding: 0.65rem 1rem;
+    }
+    .btn:hover, button.btn:hover { background: var(--accent-hover); color: #fff; }
+    .btn.ghost {
+      background: transparent;
+      color: var(--ink);
+      border: 1px solid var(--line);
+    }
+    .btn.ghost:hover { background: #fff; color: var(--ink); }
+    .facts {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.75rem;
+      margin: 1.6rem 0 2rem;
+    }
+    .fact {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 0.85rem 0.95rem;
+    }
+    .fact b { display: block; font-size: 1rem; }
+    .fact span { color: var(--muted); font-size: 0.82rem; }
+    section { padding: 0.4rem 0 2rem; }
+    h2 {
+      font-family: "Source Serif 4", Georgia, serif;
+      font-size: 1.7rem;
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+    }
+    .section-note { color: var(--muted); margin-bottom: 1rem; max-width: 40rem; line-height: 1.5; }
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(16rem, 0.85fr);
+      gap: 1.25rem;
+      align-items: start;
+    }
+    .layout > * { min-width: 0; }
+    .shot {
+      margin: 0;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      overflow: hidden;
+      background: #fff;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+    }
+    .shot img { display: block; width: 100%; height: auto; }
+    .shot figcaption {
+      padding: 0.9rem 1rem 1rem;
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+    .shot figcaption b { color: var(--ink); font-weight: 600; margin-right: 0.35rem; }
+    .tutorial { display: grid; gap: 1.25rem; }
+    .window {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      overflow: hidden;
+      min-width: 0;
+      background: var(--win-bg, #f8fafc);
+      color: var(--win-text, #0f172a);
+      box-shadow: 0 16px 40px rgba(28, 25, 23, 0.06);
+    }
+    .window[data-theme="light"] {
+      --win-bg: #f8fafc; --win-text: #0f172a; --win-accent: #1d4ed8;
+      --win-folder: #1d4ed8; --win-link: #7c3aed; --win-field: #ffffff; --win-line: #e2e8f0; --win-muted: #64748b;
+    }
+    .window[data-theme="dark"] {
+      --win-bg: #111827; --win-text: #e5e7eb; --win-accent: #2563eb;
+      --win-folder: #60a5fa; --win-link: #c084fc; --win-field: #1f2937; --win-line: #374151; --win-muted: #9ca3af;
+    }
+    .window[data-theme="ocean"] {
+      --win-bg: #0c1929; --win-text: #e0f2fe; --win-accent: #0284c7;
+      --win-folder: #38bdf8; --win-link: #c4b5fd; --win-field: #10263a; --win-line: #1e3a4c; --win-muted: #7dd3fc;
+    }
+    .titlebar {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.75rem;
+      align-items: center;
+      padding: 0.7rem 0.85rem;
+      background: var(--win-field);
+      border-bottom: 1px solid var(--win-line);
+      font-size: 0.82rem;
+    }
+    .dots { display: flex; gap: 0.35rem; }
+    .dots i { width: 0.55rem; height: 0.55rem; border-radius: 50%; display: block; background: var(--win-line); }
+    .titlebar strong { font-weight: 600; }
+    .toolbar, .pathrow {
+      display: flex;
+      gap: 0.4rem;
+      align-items: center;
+      padding: 0.55rem 0.75rem;
+      border-bottom: 1px solid var(--win-line);
+      background: var(--win-bg);
+    }
+    .chip {
+      border: 1px solid var(--win-line);
+      background: var(--win-field);
+      color: var(--win-text);
+      border-radius: 4px;
+      padding: 0.25rem 0.45rem;
+      font: inherit;
+      font-size: 0.75rem;
+    }
+    .path {
+      flex: 1;
+      background: var(--win-field);
+      border: 1px solid var(--win-line);
+      border-radius: 4px;
+      padding: 0.35rem 0.5rem;
+      font-family: "IBM Plex Mono", ui-monospace, monospace;
+      font-size: 0.75rem;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+    th, td { text-align: left; padding: 0.45rem 0.75rem; border-bottom: 1px solid var(--win-line); }
+    th { color: var(--win-muted); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; }
+    td.folder { color: var(--win-folder); font-weight: 500; }
+    .preview {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 11rem;
+      min-height: 7.5rem;
+      min-width: 0;
+      overflow-x: auto;
+    }
+    .preview aside {
+      border-left: 1px solid var(--win-line);
+      padding: 0.7rem;
+      color: var(--win-muted);
+      font-size: 0.75rem;
+      line-height: 1.45;
+    }
+    .preview aside b { color: var(--win-link); display: block; margin-bottom: 0.25rem; }
+    .themes { display: flex; gap: 0.4rem; margin-bottom: 0.7rem; }
+    .themes button[aria-pressed="true"] { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 0.95rem;
+    }
+    .panel h3 { font-size: 0.95rem; margin-bottom: 0.35rem; }
+    .panel p, .panel li { color: var(--muted); font-size: 0.9rem; line-height: 1.5; }
+    .panel ol { padding-left: 1.1rem; }
+    .cards, .grid {
+      display: grid;
+      gap: 0.8rem;
+    }
+    .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 1rem;
+      min-width: 0;
+    }
+    .card h3 { font-size: 1rem; margin-bottom: 0.35rem; }
+    .card p { color: var(--muted); font-size: 0.9rem; line-height: 1.45; margin-bottom: 0.7rem; }
+    .tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--soft);
+      border-radius: 99px;
+      padding: 0.15rem 0.45rem;
+      margin-bottom: 0.45rem;
+    }
+    pre {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.6rem;
+      align-items: flex-start;
+      min-width: 0;
+      max-width: 100%;
+      background: #1c1917;
+      color: #f5f0e8;
+      border-radius: 6px;
+      padding: 0.7rem 0.75rem;
+      overflow: auto;
+      font-family: "IBM Plex Mono", ui-monospace, monospace;
+      font-size: 0.78rem;
+      line-height: 1.45;
+    }
+    pre code { min-width: 0; white-space: pre-wrap; word-break: break-word; }
+    pre button {
+      flex: none;
+      border: 1px solid rgba(255,255,255,0.2);
+      background: transparent;
+      color: #f5f0e8;
+      border-radius: 4px;
+      font: inherit;
+      font-size: 0.72rem;
+      padding: 0.2rem 0.4rem;
+      cursor: pointer;
+    }
+    table.keys { width: 100%; background: var(--card); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; border-collapse: separate; border-spacing: 0; }
+    table.keys th, table.keys td { padding: 0.65rem 0.85rem; border-bottom: 1px solid var(--line); }
+    table.keys tr:last-child td { border-bottom: 0; }
+    table.keys th { color: var(--muted); font-weight: 500; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; }
+    code { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 0.86em; }
+    footer.site {
+      border-top: 1px solid var(--line);
+      margin-top: 1rem;
+      padding: 1.2rem 0 2rem;
+      color: var(--muted);
+      font-size: 0.88rem;
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    @media (max-width: 860px) {
+      .facts, .cards, .grid, .layout, .preview { grid-template-columns: 1fr; }
+      th:nth-child(4), td:nth-child(4) { display: none; }
+      .preview aside { border-left: 0; border-top: 1px solid var(--win-line); }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <a class="brand" href="/">rezakj.github.io</a>
+      <nav>
+        <a href="#tutorial">Tutorial</a>
+        <a href="#install">Install</a>
+        <a href="#use">Use</a>
+        <a href="https://pypi.org/project/ssh2gui/">PyPI</a>
+        <a href="https://github.com/rezakj/ssh2gui">GitHub</a>
+      </nav>
+    </div>
+
+    <header class="hero">
+      <p class="kicker">Desktop SFTP · version 0.1.0</p>
+      <h1>SSH Folder Browser</h1>
+      <p class="lede">A desktop client for SSH servers. The package and command are <code>ssh2gui</code>. Connect with the same command you use in Terminal, then browse, upload, download, rename, and edit remote files.</p>
+      <div class="hero-row">
+        <a class="btn" href="#install">Install ssh2gui</a>
+        <a class="btn ghost" href="https://pypi.org/project/ssh2gui/0.1.0/">View on PyPI</a>
+      </div>
+    </header>
+
+    <div class="facts">
+      <div class="fact"><b>SSH / SFTP</b><span>Remote files over SSH</span></div>
+      <div class="fact"><b>Python 3.9+</b><span>PySide6 and Paramiko</span></div>
+      <div class="fact"><b>Light theme</b><span>Dark, Ocean, and custom colors</span></div>
+      <div class="fact"><b>MIT</b><span>Passwords stay in memory</span></div>
+    </div>
+
+    <section id="tutorial">
+      <h2>Tutorial</h2>
+      <p class="section-note">Two watercolor sketches of the app. The server in the pictures is only an example.</p>
+      <div class="tutorial">
+        <figure class="shot">
+          <img src="connect-sketch.jpg" width="1280" height="720" alt="Watercolor sketch of the connect dialog with the example command ssh username@server.example.org">
+          <figcaption><b>1. Connect.</b> Type the same SSH command you use in Terminal. A private key is optional. Leave the password empty when the SSH agent already has the key. The password is not saved.</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="browse-sketch.jpg" width="1280" height="720" alt="Watercolor sketch of the file browser at /home/user for user@server.example.org">
+          <figcaption><b>2. Browse.</b> Open folders from the list, upload and download from the toolbar, and preview a file on the right. Bookmarks and recent folders stay on this computer.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="install">
+      <h2>Install</h2>
+      <p class="section-note">pipx keeps the app and its libraries separate from the rest of your Python install. Python 3.9 or newer is required.</p>
+      <div class="cards">
+        <article class="card">
+          <span class="tag">Recommended</span>
+          <h3>pipx</h3>
+          <p>Installs the <code>ssh2gui</code> command on its own.</p>
+          <pre><code>pipx install ssh2gui
+ssh2gui</code><button type="button" onclick="copyCommand(this)">Copy</button></pre>
+        </article>
+        <article class="card">
+          <span class="tag">PyPI</span>
+          <h3>pip</h3>
+          <p>Installs into the active Python environment.</p>
+          <pre><code>pip install ssh2gui
+ssh2gui</code><button type="button" onclick="copyCommand(this)">Copy</button></pre>
+        </article>
+        <article class="card">
+          <span class="tag">Source</span>
+          <h3>GitHub</h3>
+          <p>Try the current source tree.</p>
+          <pre><code>pipx install git+https://github.com/rezakj/ssh2gui.git</code><button type="button" onclick="copyCommand(this)">Copy</button></pre>
+        </article>
+        <article class="card">
+          <span class="tag">In review</span>
+          <h3>conda-forge</h3>
+          <p>The recipe is open and not published yet. Until it merges, use pip or pipx.</p>
+          <pre><code>conda install conda-forge::ssh2gui</code><button type="button" onclick="copyCommand(this)">Copy</button></pre>
+        </article>
+      </div>
+    </section>
+
+    <section id="use">
+      <h2>In the app</h2>
+      <p class="section-note">FTP, WebDAV, cloud storage, and folder sync are outside this app. The SSH and SFTP workflow is the whole product.</p>
+      <div class="grid">
+        <article class="card"><h3>Saved servers</h3><p>Connections remember the SSH command and key file. Passwords and key passphrases are never written to disk.</p></article>
+        <article class="card"><h3>Transfers</h3><p>Uploads and downloads run in the background with byte progress and cancel. A cancelled copy can leave a partial file.</p></article>
+        <article class="card"><h3>Hidden files</h3><p>Dotfiles stay out of the listing until Hidden is on. Uploads, downloads, and duplicates still include them.</p></article>
+        <article class="card"><h3>Edit and preview</h3><p>Images and UTF-8 text can be previewed. Text edits go through a temp file, then replace the remote file.</p></article>
+        <article class="card"><h3>Bookmarks</h3><p>Bookmarks and recent folders are stored per SSH command, with the window size and theme.</p></article>
+        <article class="card"><h3>Themes</h3><p>Light is the default. Dark and Ocean are under View → Theme. Five colors can be customized.</p></article>
+      </div>
+    </section>
+
+    <section>
+      <h2>Shortcuts</h2>
+      <p class="section-note">Command on macOS. Control on Windows and Linux.</p>
+      <table class="keys">
+        <thead><tr><th>Action</th><th>Shortcut</th></tr></thead>
+        <tbody>
+          <tr><td>Connect</td><td><code>Command+K</code></td></tr>
+          <tr><td>Refresh</td><td><code>Command+R</code></td></tr>
+          <tr><td>Filter</td><td><code>Command+F</code></td></tr>
+          <tr><td>New folder</td><td><code>Command+Shift+N</code></td></tr>
+          <tr><td>Upload files</td><td><code>Command+Shift+U</code></td></tr>
+          <tr><td>Delete</td><td><code>Command+Delete</code></td></tr>
+          <tr><td>Rename</td><td><code>F2</code></td></tr>
+          <tr><td>Show hidden files</td><td><code>Command+Shift+.</code></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <div class="cards">
+        <article class="card">
+          <h3>Host keys</h3>
+          <p>Unknown servers are refused until you accept the fingerprint. A server whose key changed since <code>known_hosts</code> was written is refused. The app does not turn host-key checking off.</p>
+        </article>
+        <article class="card">
+          <h3>Where settings live</h3>
+          <p>macOS: <code>~/Library/Application Support/SSH Folder Browser/settings.json</code><br>Windows: <code>%APPDATA%\SSH Folder Browser\settings.json</code><br>Linux: <code>~/.config/ssh2gui/settings.json</code></p>
+        </article>
+      </div>
+    </section>
+
+    <footer class="site">
+      <span>SSH Folder Browser · ssh2gui 0.1.0 · MIT</span>
+      <span><a href="https://github.com/rezakj/ssh2gui">github.com/rezakj/ssh2gui</a></span>
+    </footer>
+  </div>
+  <script>
+    function copyCommand(button) {
+      const code = button.parentElement.querySelector("code").innerText;
+      const done = (label) => {
+        button.textContent = label;
+        setTimeout(() => { button.textContent = "Copy"; }, 1200);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(code).then(() => done("Copied"), () => done("Select"));
+      } else {
+        done("Select");
+      }
+    }
+  </script>
+</body>
+</html>
