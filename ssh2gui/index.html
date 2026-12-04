@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="logo.jpg" type="image/jpeg">
   <title>SSH Folder Browser — ssh2gui</title>
   <meta name="description" content="SSH Folder Browser is a desktop SFTP client. Install ssh2gui, connect with the same SSH command you use in Terminal, then browse and transfer files.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -48,6 +49,9 @@
       padding: 0.85rem 0;
     }
     .site-header .name {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
       font-family: "Source Serif 4", Georgia, serif;
       font-weight: 600;
       font-size: 1.15rem;
@@ -55,6 +59,7 @@
       text-decoration: none;
       letter-spacing: -0.02em;
     }
+    .site-header .name img { width: 34px; height: 34px; object-fit: contain; }
     .site-header nav { display: flex; gap: 1rem; flex-wrap: wrap; font-size: 0.92rem; }
     .site-header nav a { text-decoration: none; color: var(--muted); }
     .site-header nav a:hover { color: var(--ink); }
@@ -323,7 +328,7 @@
 <body>
   <header class="site-header">
     <div class="inner">
-      <a class="name" href="#top">SSH Folder Browser</a>
+      <a class="name" href="#top"><img src="logo.jpg" width="34" height="34" alt="">SSH Folder Browser</a>
       <nav>
         <a href="#tutorial">Tutorial</a>
         <a href="#install">Install</a>
@@ -426,6 +431,10 @@ ssh2gui</code><button type="button" onclick="copyCommand(this)">Copy</button></p
         <article class="step">
           <div class="step-head"><span class="num">3</span><h3>Check the host key</h3></div>
           <p>The first time you connect, the app shows the server’s SHA256 fingerprint. Compare it with the fingerprint from the server administrator, then accept it. That writes the key to <code>~/.ssh/known_hosts</code>. A later connection is refused if the key no longer matches. The app does not turn host-key checking off.</p>
+          <figure class="shot">
+            <img src="host-key-sketch.jpg" width="1280" height="720" alt="Watercolor sketch of a dialog asking to check the fingerprint for server.example.org">
+            <figcaption>Accept the fingerprint only after it matches the one from the server administrator. The server in the sketch is an example.</figcaption>
+          </figure>
         </article>
 
         <article class="step">
@@ -444,6 +453,10 @@ ssh2gui</code><button type="button" onclick="copyCommand(this)">Copy</button></p
         <article class="step">
           <div class="step-head"><span class="num">5</span><h3>Upload and download</h3></div>
           <p>Upload Files and Upload Folder are on the toolbar. You can also drag files from your computer onto the list. Download asks where to put the copy. Transfers run in the background with a progress bar. Cancel stops the copy; a file that already started can be left partial. If a name already exists, the app asks before replacing it.</p>
+          <figure class="shot">
+            <img src="transfer-sketch.jpg" width="1280" height="720" alt="Watercolor sketch of an upload progress bar for notes.txt with a Cancel button">
+            <figcaption>A transfer shows progress and can be cancelled. The filename in the sketch is an example.</figcaption>
+          </figure>
         </article>
 
         <article class="step">
