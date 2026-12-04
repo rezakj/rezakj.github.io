@@ -67,9 +67,16 @@
       display: grid;
       grid-template-columns: minmax(0, 1.4fr) minmax(16rem, 0.8fr);
       gap: 1.5rem;
-      align-items: end;
+      align-items: center;
       padding: 2.4rem 0 1.4rem;
     }
+    .hero-side { display: grid; gap: 0.85rem; align-content: center; }
+    .hero-sketch {
+      margin: 0;
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    .hero-sketch img { display: block; width: 100%; height: auto; }
     .kicker {
       display: flex;
       align-items: center;
@@ -361,14 +368,19 @@
           <a class="btn ghost" href="#tutorial">Open the tutorial</a>
         </div>
       </div>
-      <aside class="start">
+      <div class="hero-side">
+        <figure class="hero-sketch">
+          <img src="hero-sketch.jpg" width="1152" height="864" alt="Watercolor sketch of SSH Folder Browser showing the example folder /home/user">
+        </figure>
+        <aside class="start">
         <h2>First session</h2>
         <ol>
           <li><span>1</span><code>pipx install ssh2gui</code></li>
           <li><span>2</span><code>ssh2gui</code></li>
           <li><span>3</span><code>ssh username@server.example.org</code></li>
         </ol>
-      </aside>
+        </aside>
+      </div>
     </header>
 
     <div class="facts">
@@ -431,10 +443,6 @@ ssh2gui</code><button type="button" onclick="copyCommand(this)">Copy</button></p
         <article class="step">
           <div class="step-head"><span class="num">3</span><h3>Check the host key</h3></div>
           <p>The first time you connect, the app shows the server’s SHA256 fingerprint. Compare it with the fingerprint from the server administrator, then accept it. That writes the key to <code>~/.ssh/known_hosts</code>. A later connection is refused if the key no longer matches. The app does not turn host-key checking off.</p>
-          <figure class="shot">
-            <img src="host-key-sketch.jpg" width="1280" height="720" alt="Watercolor sketch of a dialog asking to check the fingerprint for server.example.org">
-            <figcaption>Accept the fingerprint only after it matches the one from the server administrator. The server in the sketch is an example.</figcaption>
-          </figure>
         </article>
 
         <article class="step">
@@ -453,10 +461,6 @@ ssh2gui</code><button type="button" onclick="copyCommand(this)">Copy</button></p
         <article class="step">
           <div class="step-head"><span class="num">5</span><h3>Upload and download</h3></div>
           <p>Upload Files and Upload Folder are on the toolbar. You can also drag files from your computer onto the list. Download asks where to put the copy. Transfers run in the background with a progress bar. Cancel stops the copy; a file that already started can be left partial. If a name already exists, the app asks before replacing it.</p>
-          <figure class="shot">
-            <img src="transfer-sketch.jpg" width="1280" height="720" alt="Watercolor sketch of an upload progress bar for notes.txt with a Cancel button">
-            <figcaption>A transfer shows progress and can be cancelled. The filename in the sketch is an example.</figcaption>
-          </figure>
         </article>
 
         <article class="step">
