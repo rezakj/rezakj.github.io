@@ -192,6 +192,7 @@
     }
     .step h3 { font-size: 1.15rem; font-weight: 600; }
     .step p, .step li { color: var(--muted); line-height: 1.55; }
+    .step .cards { margin-top: 0.95rem; }
     .step ul { margin: 0.55rem 0 0 1.1rem; }
     .step li + li { margin-top: 0.25rem; }
     .shot {
@@ -361,11 +362,37 @@
       <h2>Tutorial</h2>
       <p class="section-note">A first session from install to editing a file. The server in the sketches is only an example.</p>
       <div class="steps">
-        <article class="step">
+        <article class="step" id="install">
           <div class="step-head"><span class="num">1</span><h3>Install and open the app</h3></div>
-          <p>Python 3.9 or newer is required. <code>pipx</code> installs the app in its own environment and adds the <code>ssh2gui</code> command. If the shell says the command is not found, add <code>~/.local/bin</code> to your PATH, then open a new terminal.</p>
-          <pre><code>pipx install ssh2gui
+          <p>Python 3.9 or newer is required. PySide6 and Paramiko come with the package. Pick one install, then run <code>ssh2gui</code>. If the shell says the command is not found, add <code>~/.local/bin</code> to your PATH and open a new terminal.</p>
+          <div class="cards">
+            <article class="card">
+              <span class="tag">Recommended</span>
+              <h3>pipx</h3>
+              <p>Keeps the app separate from your other Python projects.</p>
+              <pre><code>pipx install ssh2gui
 ssh2gui</code><button type="button" onclick="copyCommand(this)">Copy</button></pre>
+            </article>
+            <article class="card">
+              <span class="tag">PyPI</span>
+              <h3>pip</h3>
+              <p>Installs into the active Python environment. Homebrew Python may refuse a system-wide install; use pipx or a virtual environment there.</p>
+              <pre><code>pip install ssh2gui
+ssh2gui</code><button type="button" onclick="copyCommand(this)">Copy</button></pre>
+            </article>
+            <article class="card">
+              <span class="tag">Source</span>
+              <h3>GitHub</h3>
+              <p>Try the current source tree.</p>
+              <pre><code>pipx install git+https://github.com/rezakj/ssh2gui.git</code><button type="button" onclick="copyCommand(this)">Copy</button></pre>
+            </article>
+            <article class="card">
+              <span class="tag">In review</span>
+              <h3>conda-forge</h3>
+              <p>The recipe is open and not published yet. Until it merges, use pip or pipx.</p>
+              <pre><code>conda install conda-forge::ssh2gui</code><button type="button" onclick="copyCommand(this)">Copy</button></pre>
+            </article>
+          </div>
         </article>
 
         <article class="step">
@@ -412,39 +439,6 @@ ssh2gui</code><button type="button" onclick="copyCommand(this)">Copy</button></p
         <article class="step">
           <div class="step-head"><span class="num">7</span><h3>Leave and come back</h3></div>
           <p>Disconnect closes the session. The window size, theme, bookmarks, and recent folders stay in the settings file on this computer. The next launch can fill the SSH command from the last session. Help → About shows the version.</p>
-        </article>
-      </div>
-    </section>
-
-    <section id="install">
-      <h2>Install</h2>
-      <p class="section-note">PySide6 and Paramiko are installed with the package. Pick one of these, then run <code>ssh2gui</code>.</p>
-      <div class="cards">
-        <article class="card">
-          <span class="tag">Recommended</span>
-          <h3>pipx</h3>
-          <p>Keeps the app separate from your other Python projects.</p>
-          <pre><code>pipx install ssh2gui
-ssh2gui</code><button type="button" onclick="copyCommand(this)">Copy</button></pre>
-        </article>
-        <article class="card">
-          <span class="tag">PyPI</span>
-          <h3>pip</h3>
-          <p>Installs into the active Python environment. Homebrew Python may refuse a system-wide install; use pipx or a virtual environment there.</p>
-          <pre><code>pip install ssh2gui
-ssh2gui</code><button type="button" onclick="copyCommand(this)">Copy</button></pre>
-        </article>
-        <article class="card">
-          <span class="tag">Source</span>
-          <h3>GitHub</h3>
-          <p>Try the current source tree.</p>
-          <pre><code>pipx install git+https://github.com/rezakj/ssh2gui.git</code><button type="button" onclick="copyCommand(this)">Copy</button></pre>
-        </article>
-        <article class="card">
-          <span class="tag">In review</span>
-          <h3>conda-forge</h3>
-          <p>The recipe is open and not published yet. Until it merges, use pip or pipx.</p>
-          <pre><code>conda install conda-forge::ssh2gui</code><button type="button" onclick="copyCommand(this)">Copy</button></pre>
         </article>
       </div>
     </section>
