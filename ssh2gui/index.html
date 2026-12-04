@@ -44,12 +44,18 @@
     .brand { font-weight: 500; color: var(--ink); text-decoration: none; }
     header.hero { padding: 1.5rem 0 2rem; }
     .kicker {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.55rem;
       font-size: 0.78rem;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--muted);
       margin-bottom: 0.7rem;
     }
+    .badge { display: inline-flex; line-height: 0; }
+    .badge img { height: 20px; }
     h1 {
       font-family: "Source Serif 4", Georgia, serif;
       font-weight: 600;
@@ -319,7 +325,7 @@
     </div>
 
     <header class="hero">
-      <p class="kicker">Desktop SFTP · version 0.1.1</p>
+      <p class="kicker">Desktop SFTP · <a class="badge" href="https://pypi.org/project/ssh2gui/"><img alt="PyPI version" src="https://img.shields.io/pypi/v/ssh2gui?label=PyPI&amp;color=1d4ed8"></a></p>
       <h1>SSH Folder Browser</h1>
       <p class="lede">A desktop client for SSH servers. The package and command are <code>ssh2gui</code>. Connect with the same command you use in Terminal, then browse, upload, download, rename, and edit remote files.</p>
       <div class="hero-row">
@@ -428,7 +434,7 @@ ssh2gui</code><button type="button" onclick="copyCommand(this)">Copy</button></p
     </section>
 
     <footer class="site">
-      <span>SSH Folder Browser · ssh2gui 0.1.1 · MIT</span>
+      <span>SSH Folder Browser · ssh2gui · MIT</span>
       <span><a href="https://github.com/rezakj/ssh2gui">github.com/rezakj/ssh2gui</a></span>
     </footer>
   </div>
